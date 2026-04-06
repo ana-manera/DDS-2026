@@ -1,0 +1,97 @@
+<!--Sistemas de Turnos Medicos-->
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Turnos Médicos</title>
+</head>
+
+<body>
+    <h1>Sistema de Turnos Médicos</h1>
+
+    <form action="#" method="post">
+        <fieldset>
+            <legend>Datos del Paciente</legend>
+
+            <label for="nombre">Nombre completo:</label>
+            <input type="text" id="nombre" name="nombre" maxlength="60" pattern="[A-Za-z\s]+" required>
+            <br><br>
+
+            <label for="dni">DNI:</label>
+            <input type="text" id="dni" name="dni" pattern="[0-9]{7,8}" required>
+            <br><br>
+
+            <label for="fecha_de_nacimiento">Fecha de nacimiento:</label>
+            <input type="date" id="fecha_de_nacimiento" name="fecha_de_nacimiento" max="2026-04-02" required>
+            <br><br>
+
+            <label for="email">Correo institucional:</label>
+            <input type="email" id="email" name="email" placeholder="ejemplo@u.edu.ar" required>
+            <br><br>
+
+            <label for="tel">Teléfono:</label>
+            <input type="tel" id="tel" name="telefono">
+            <br><br>
+
+            <label for="obra-social">Obra social:</label>
+            <select id="obra-social" name="obra_social" required>
+                <option value="">Seleccione una opción</option>
+                <optgroup label="Obras sociales universitarias">
+                    <option value="osu_1">OSU UNC</option>
+                    <option value="osu_2">OSU UTN</option>
+                </optgroup>
+                <optgroup label="Prepagas">
+                    <option value="prepaga1">Prepaga 1</option>
+                    <option value="prepaga2">Prepaga 2</option>
+                    <option value="prepaga3">Prepaga 3</option>
+                </optgroup>
+            </select>
+        </fieldset>
+
+        <fieldset>
+            <legend>Datos del Turno</legend>
+
+            <label for="especialidad">Especialidad médica:</label>
+            <select id="especialidad" name="especialidad" required>
+                <option value="">--Seleccione--</option>
+                <option value="clinica">Clínica Médica</option>
+                <option value="traumatologia">Traumatología</option>
+                <option value="dermatologia">Dermatología</option>
+                <option value="oftalmologia">Oftalmología</option>
+                <option value="nutricion">Nutrición</option>
+                <option value="psicologia">Psicología</option>
+            </select>
+
+            <label for="fecha-turno">Fecha:</label>
+            <input type="date" id="fecha-turno" name="fecha_turno" min="2026-04-03" required>
+
+            <p>Franja horaria:</p>
+            <input type="radio" id="manana" name="franja" value="manana" required>
+            <label for="manana">Mañana</label>
+            <input type="radio" id="tarde" name="franja" value="tarde">
+            <label for="tarde">Tarde</label>
+
+            <br><br>
+            <input type="checkbox" id="primera-consulta" name="primera_vez">
+            <label for="primera-consulta">primera consulta</label>
+
+            <br><br>
+            <label for="sintomas">Síntomas o motivo de consulta (máx. 300 caracteres):</label><br>
+            <textarea id="sintomas" name="sintomas" maxlength="300" rows="4" cols="40" required></textarea>
+        </fieldset>
+
+        <fieldset>
+            <legend>Consentimiento</legend>
+            <input type="checkbox" id="consentimiento" name="consentimiento" required>
+            <label for="consentimiento">Declaro que los datos ingresados son correctos</label>
+        </fieldset>
+
+        <div>
+            <button type="submit">Enviar</button>
+            <button type="reset">Limpiar formulario</button>
+        </div>
+
+    </form>
+</body>
